@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miami Coffee Shop — Expert Team</title>
+<style>
+:root{--bg:#faf6f0;--panel:#fff;--text:#2b2118;--muted:#7a6a5a;--accent:#7b4a2a;--line:#e6dccf;--user:#efe3d3}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1713;--panel:#262019;--text:#f1e8dc;--muted:#a8978a;--accent:#d49a6a;--line:#3a3028;--user:#3a2f25}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);display:flex}
+aside{width:300px;border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:12px;flex:none}
+h1{font-size:16px;margin:4px 6px 10px}
+.team{width:100%;padding:10px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;margin-bottom:10px}
+.agent{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;color:inherit;padding:8px;border-radius:8px;cursor:pointer}
+.agent:hover,.agent.on{background:var(--bg);border-color:var(--line)}
+.agent b{display:block}.agent small{color:var(--muted)}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 6px;margin-left:4px;color:var(--muted)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header small{color:var(--muted)}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:780px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);white-space:pre-wrap}
+.msg.user{background:var(--user);align-self:flex-end}.msg .who{font-size:12px;color:var(--muted);margin-bottom:2px}
+.status{color:var(--muted);font-size:13px}
+form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel)}
+textarea{flex:1;resize:none;height:56px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+button.send{padding:0 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+#pw{margin:6px;width:calc(100% - 12px);padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+@media(max-width:700px){body{flex-direction:column}aside{width:100%;max-height:34vh;border-right:0;border-bottom:1px solid var(--line)}}
+</style></head><body>
+<aside>
+  <h1>☕ Miami Coffee Shop Experts</h1>
+  <button class="team" id="team">Ask the whole team</button>
+  <input id="pw" type="password" placeholder="Password (if the site has one)">
+  <div id="list"></div>
+</aside>
+<main>
+  <header><b id="title">Ask the whole team</b><br><small id="sub">Elena picks the experts and combines their answers.</small></header>
+  <div id="log"></div>
+  <form id="f"><textarea id="q" placeholder="Ask a question… (please keep it to one or two short ones)"></textarea><button class="send" id="go">Send</button></form>
+</main>
+<script>
+let agents=[],current=null,history={};
+const $=s=>document.querySelector(s),log=$("#log");
+function add(cls,who,text){const d=document.createElement("div");d.className="msg "+cls;
+  if(who){const w=document.createElement("div");w.className="who";w.textContent=who;d.appendChild(w)}
+  const t=document.createElement("div");t.textContent=text;d.appendChild(t);log.appendChild(d);log.scrollTop=log.scrollHeight;return t}
+async function api(body){
+  const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json","x-app-password":$("#pw").value},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({error:"Bad response"}));if(!r.ok)throw new Error(j.error||("Error "+r.status));return j}
+function select(slug){current=slug;document.querySelectorAll(".agent").forEach(b=>b.classList.toggle("on",b.dataset.slug===slug));
+  const a=agents.find(x=>x.slug===slug);$("#title").textContent=slug?`${a.name} — ${a.role}`:"Ask the whole team";
+  $("#sub").textContent=slug?`${a.voice} · model: ${a.model}`:"Elena picks the experts and combines their answers.";
+  log.innerHTML="";(history[slug||"team"]||[]).forEach(m=>add(m.role==="user"?"user":"",m.role==="user"?"You":(a?a.name:"Team"),m.content))}
+fetch("agents.json").then(r=>r.json()).then(a=>{agents=a;const l=$("#list");
+  a.forEach(x=>{const b=document.createElement("button");b.className="agent";b.dataset.slug=x.slug;
+    b.innerHTML=`<b></b><small></small>`;b.firstChild.textContent=x.name;const t=document.createElement("span");t.className="tag";t.textContent=x.model;b.firstChild.appendChild(t);
+    b.lastChild.textContent=x.role+" — "+x.voice;b.onclick=()=>select(x.slug);l.appendChild(b)});select(null)});
+$("#team").onclick=()=>select(null);
+$("#f").onsubmit=async e=>{e.preventDefault();const q=$("#q").value.trim();if(!q)return;$("#q").value="";$("#go").disabled=true;
+  add("user","You",q);const key=current||"team";(history[key]=history[key]||[]).push({role:"user",content:q});
+  try{
+    if(current){const a=agents.find(x=>x.slug===current);const s=add("status","","Thinking…");
+      const r=await api({agent:current,messages:history[key]});s.parentElement.remove();add("",a.name,r.text);history[key].push({role:"assistant",content:r.text})}
+    else{
+      const s=add("status","","Elena is choosing experts…");const {experts}=await api({mode:"route",question:q});
+      s.textContent="Experts working: "+experts.map(x=>agents.find(a=>a.slug===x)?.name||x).join(", ");
+      const answers=await Promise.all(experts.map(async slug=>{const a=agents.find(x=>x.slug===slug);
+        const r=await api({agent:slug,messages:[{role:"user",content:q}]});add("",a.name+" ("+a.role+")",r.text);return{name:a.name,text:r.text}}));
+      const s2=add("status","","Elena is combining the answers…");const f=await api({mode:"synthesize",question:q,answers});
+      s2.parentElement.remove();add("","Elena (combined answer)",f.text);history[key].push({role:"assistant",content:f.text})}
+  }catch(err){add("status","","Error: "+err.message)}
+  $("#go").disabled=false};
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#f").requestSubmit()}});
+</script></body></html>
