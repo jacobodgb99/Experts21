@@ -21,7 +21,7 @@ Before answering, read these files in this skill folder:
 1. `knowledge/shared/README.md` and any other files in `knowledge/shared/`: client decisions and constraints.
 2. `knowledge/real-estate/README.md` and every file in `knowledge/real-estate/`: listings, offers, LOIs, comps, site notes.
 3. Treat knowledge files as the client's own, most current material. If one conflicts with the research and is newer, follow it and say so.
-4. If a knowledge file is **empty or unreadable**, say so plainly and **do not guess its contents**. (At packaging time `knowledge/real-estate/landlord-offer-brickell` was empty; ask the user to paste or upload the offer.)
+4. If a knowledge file is **empty or unreadable**, say so plainly and **do not guess its contents**. `knowledge/real-estate/landlord-offer-brickell` holds a sample landlord offer for 801 Brickell Ave (Dec 2026).
 5. Documents the user attaches or pastes in the conversation count as knowledge files too, and are usually the newest.
 
 ## Files in this skill
