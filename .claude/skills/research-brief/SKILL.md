@@ -26,6 +26,7 @@ when the brief covers the topic.
 | `docs/09-risks.md` | Ranked risk register |
 | `docs/expert-roster.md` | Who the experts are and which skills they hold |
 | `docs/sources.md` | All sources with quality ratings |
+| `knowledge/shared/`, `knowledge/<agent-name>/` | Client documents and decisions; read **before** `docs/` and prefer them when newer |
 
 ## Rules
 - Cite the doc (e.g. "docs/05, Rent") or the original URL from `docs/sources.md` for every number.
@@ -38,7 +39,7 @@ when the brief covers the topic.
 Every expert agent returns its answer in this shape so the orchestrator can merge answers:
 
 ```
-## <Expert name>: <one-line answer>
+## <First name> (<agent-name>): <one-line answer>
 **Bottom line:** 2–4 sentences.
 **Analysis:** the reasoning, tables and numbers (each number with source + quality).
 **Assumptions:** bullet list (feed into the assumption log).

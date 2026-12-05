@@ -123,6 +123,15 @@ Use the head-of-coffee agent to shortlist three Miami roasters we could partner 
 Use the digital-marketing-strategist agent to write two weeks of bilingual Instagram posts for our pre-opening build-out.
 ```
 
+Every expert has a first name (see `docs/agent-brains.md`), so this works too:
+
+```text
+Ask Camila (head-of-coffee) which roasters we should cup first.
+```
+
+### Give an expert your documents
+Drop files into the expert's knowledge folder, e.g. broker flyers into `knowledge/real-estate-site-advisor/` or roaster price lists into `knowledge/head-of-coffee/`. Put decisions every expert must respect (budget ceiling, chosen neighborhood) in `knowledge/shared/`. Agents read these folders before answering.
+
 You can also run a whole session as one expert:
 
 ```bash

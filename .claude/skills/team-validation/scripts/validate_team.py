@@ -16,6 +16,9 @@ ROUTING = os.path.join(SKILLS_DIR, "expert-routing", "SKILL.md")
 NON_ROUTED = {"expert-orchestrator", "team-architect"}
 COLORS = {"red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
+KNOWLEDGE_DIR = os.path.join(ROOT, "knowledge")
+FIRST_RE = re.compile(r"\*\*Name:\*\* ([^.\n]+)\.")
 
 errors, warnings = [], []
 
@@ -125,7 +128,7 @@ else:
                 err(f"skill '{d}': context fork agent '{ag}' not found in .claude/agents/")
 
 # ---- agents ----
-agents, used = {}, set()
+agents, used, first_names = {}, set(), {}
 desc_chars = 0
 if not os.path.isdir(AGENTS_DIR):
     err(f"missing {AGENTS_DIR}")
@@ -176,8 +179,28 @@ else:
             warn(f"agent '{name}': has the Agent tool; team convention is orchestrator only")
         if not body.strip():
             err(f"agent '{name}': empty system prompt body")
+        model = str(fm.get("model") or "")
+        if not model:
+            err(f"agent '{name}': no model set (team convention; see docs/agent-brains.md)")
+        elif model not in MODELS and not model.startswith("claude-"):
+            err(f"agent '{name}': model '{model}' not one of {sorted(MODELS)} or a claude-* ID")
+        if not os.path.isfile(os.path.join(KNOWLEDGE_DIR, name, "README.md")):
+            err(f"agent '{name}': missing knowledge/{name}/README.md")
+        if f"knowledge/{name}/" not in body:
+            err(f"agent '{name}': body does not tell it to read knowledge/{name}/")
+        m = FIRST_RE.search(body)
+        if not m:
+            err(f"agent '{name}': no '**Name:** <first name>.' persona line")
+        elif m.group(1) in first_names:
+            err(f"agent '{name}': first name '{m.group(1)}' already used by '{first_names[m.group(1)]}'")
+        else:
+            first_names[m.group(1)] = name
 
 # ---- cross checks ----
+if os.path.isdir(KNOWLEDGE_DIR):
+    for d in sorted(os.listdir(KNOWLEDGE_DIR)):
+        if os.path.isdir(os.path.join(KNOWLEDGE_DIR, d)) and d != "shared" and d not in agents:
+            warn(f"knowledge/{d}/ has no matching agent")
 for s, fm in skills.items():
     if s not in used and fm.get("context") != "fork" and truthy(fm.get("user-invocable", "true")) is False:
         warn(f"skill '{s}' is not preloaded by any agent and is hidden from the / menu")

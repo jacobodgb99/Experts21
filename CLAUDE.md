@@ -9,6 +9,8 @@ independent specialty coffee shop in Miami, Florida. Everything lives inside thi
 | `docs/expert-roster.md` | Design of the team: roles, skills, and which agents use each skill |
 | `.claude/agents/` | 24 subagents: 22 experts + `expert-orchestrator` + `team-architect` |
 | `.claude/skills/` | 53 skills: 48 expert skills + 5 team skills (`expert-routing`, `consult`, `agent-authoring`, `skill-authoring`, `team-validation`) |
+| `knowledge/` | One folder per agent (`knowledge/<agent-name>/`) plus `knowledge/shared/`: client documents each agent reads **before answering** |
+| `docs/agent-brains.md` | Each agent's model (brain), first name, voice and working style, with reasons |
 | `deliverables/` | Where agents save models, plans, combined answers and the assumption log |
 
 ## How to use the team
@@ -31,32 +33,34 @@ delegate straight to a single expert when the question is clearly in one lane; a
 only for simple facts already in `docs/` or questions about how this repository works.
 
 ## The team
-| Group | Agent | Role |
-|-------|-------|------|
-| Coordination | `expert-orchestrator` | Routes any question to the right experts and merges their work into one answer |
-| Coordination | `team-architect` | Meta agent: creates and improves agents and skills, keeps wiring and docs in sync |
-| Strategy | `engagement-lead` | Go/no-go, project plan, cross-area trade-offs, decision memos |
-| Strategy | `market-research-analyst` | Demand, segments, foot traffic, tourism, seasonality |
-| Strategy | `competitive-intelligence-analyst` | Competitor maps, price grids, openings and closings |
-| Strategy | `brand-concept-strategist` | Concept, name, positioning, brand identity |
-| Real estate & legal | `real-estate-site-advisor` | Sites, rent, occupancy cost, LOI terms |
-| Real estate & legal | `business-lease-attorney` | Entity, lease review, contracts, trademarks (Florida law) |
-| Real estate & legal | `permitting-compliance-specialist` | Zoning, permits, Certificate of Use, DERM, DBPR, tax receipts |
-| Real estate & legal | `insurance-risk-manager` | Risk register, insurance, hurricane continuity |
-| Design & tech | `cafe-architect-buildout-pm` | Layout, code, build-out budget and schedule |
-| Design & tech | `equipment-bar-workflow-engineer` | Espresso equipment, bar layout, throughput |
-| Design & tech | `technology-pos-specialist` | POS, mobile order, loyalty, dashboards |
-| Product & ops | `head-of-coffee` | Roaster partner, beans, quality, coffee price risk |
-| Product & ops | `menu-beverage-developer` | Menu, recipes, costing, pricing |
-| Product & ops | `cafe-operations-manager` | SOPs, KPIs, daily operations |
-| Product & ops | `procurement-supply-chain-manager` | Suppliers, inventory, backup supply |
-| Product & ops | `hr-workforce-advisor` | Pay, tip pool, hiring, training, labor law |
-| Finance | `financial-analyst` | Budget, P&L, break-even, scenarios |
-| Finance | `funding-capital-advisor` | SBA loans, investors, capital stack |
-| Finance | `accountant-tax-advisor` | Bookkeeping, sales and payroll tax, compliance calendar |
-| Marketing | `digital-marketing-strategist` | Social, Google profile, reviews, email/SMS, loyalty |
-| Marketing | `pr-community-partnerships-manager` | Launch, pop-ups, press, partnerships |
-| Marketing | `wholesale-b2b-developer` | Catering, office and hotel programs, wholesale, merch |
+Agents have first names, so "Ask Camila…" means `head-of-coffee`. Brains: opus for strategy, legal, risk and finance judgment; sonnet for specialist work; haiku for fast lookups (details in `docs/agent-brains.md`).
+
+| Group | Agent | Name | Brain | Role |
+|-------|-------|------|-------|------|
+| Coordination | `expert-orchestrator` | Marisol | opus | Routes any question to the right experts and merges their work into one answer |
+| Coordination | `team-architect` | Theo | opus | Meta agent: creates and improves agents and skills, keeps wiring and docs in sync |
+| Strategy | `engagement-lead` | Victoria | opus | Go/no-go, project plan, cross-area trade-offs, decision memos |
+| Strategy | `market-research-analyst` | Priya | sonnet | Demand, segments, foot traffic, tourism, seasonality |
+| Strategy | `competitive-intelligence-analyst` | Diego | haiku | Competitor maps, price grids, openings and closings |
+| Strategy | `brand-concept-strategist` | Luna | sonnet | Concept, name, positioning, brand identity |
+| Real estate & legal | `real-estate-site-advisor` | Frank | opus | Sites, rent, occupancy cost, LOI terms |
+| Real estate & legal | `business-lease-attorney` | Eleanor | opus | Entity, lease review, contracts, trademarks (Florida law) |
+| Real estate & legal | `permitting-compliance-specialist` | Raúl | sonnet | Zoning, permits, Certificate of Use, DERM, DBPR, tax receipts |
+| Real estate & legal | `insurance-risk-manager` | Grace | opus | Risk register, insurance, hurricane continuity |
+| Design & tech | `cafe-architect-buildout-pm` | Andrés | sonnet | Layout, code, build-out budget and schedule |
+| Design & tech | `equipment-bar-workflow-engineer` | Kenji | sonnet | Espresso equipment, bar layout, throughput |
+| Design & tech | `technology-pos-specialist` | Zoe | haiku | POS, mobile order, loyalty, dashboards |
+| Product & ops | `head-of-coffee` | Camila | sonnet | Roaster partner, beans, quality, coffee price risk |
+| Product & ops | `menu-beverage-developer` | Nico | sonnet | Menu, recipes, costing, pricing |
+| Product & ops | `cafe-operations-manager` | Rosa | sonnet | SOPs, KPIs, daily operations |
+| Product & ops | `procurement-supply-chain-manager` | Omar | haiku | Suppliers, inventory, backup supply |
+| Product & ops | `hr-workforce-advisor` | Denise | sonnet | Pay, tip pool, hiring, training, labor law |
+| Finance | `financial-analyst` | Samuel | opus | Budget, P&L, break-even, scenarios |
+| Finance | `funding-capital-advisor` | Ingrid | opus | SBA loans, investors, capital stack |
+| Finance | `accountant-tax-advisor` | Walter | opus | Bookkeeping, sales and payroll tax, compliance calendar |
+| Marketing | `digital-marketing-strategist` | Jade | sonnet | Social, Google profile, reviews, email/SMS, loyalty |
+| Marketing | `pr-community-partnerships-manager` | Tomás | sonnet | Launch, pop-ups, press, partnerships |
+| Marketing | `wholesale-b2b-developer` | Bianca | sonnet | Catering, office and hotel programs, wholesale, merch |
 
 ## How it works
 - **Hub and spoke.** Only `expert-orchestrator` has the `Agent` tool. Experts never call each
@@ -65,7 +69,8 @@ only for simple facts already in `docs/` or questions about how this repository 
   preloads `research-brief` (docs index + the standard expert response format) and, except the
   meta agent, `assumption-tracking`. Expert skills are `user-invocable: false`, so they stay out of
   the `/` menu but remain available to Claude and the agents.
-- **Standard expert response:** bottom line, analysis, assumptions, risks, handoffs, confidence.
+- **Knowledge first.** Every agent reads `knowledge/shared/` and `knowledge/<its-name>/` before answering and prefers those files over `docs/` when they are newer. Drop client documents (quotes, listings, contracts, notes) there.
+- **Standard expert response:** headed `<First name> (<agent-name>)`; bottom line, analysis, assumptions, risks, handoffs, confidence.
 - **Assumptions** go in `deliverables/assumption-log.md`; long outputs go in `deliverables/<agent-name>/`.
 
 ## Rules for everyone working in this repo
@@ -75,4 +80,4 @@ only for simple facts already in `docs/` or questions about how this repository 
 - Legal, tax, insurance and financial content is general guidance, not professional advice.
 - After changing anything in `.claude/agents/` or `.claude/skills/`, run
   `python3 .claude/skills/team-validation/scripts/validate_team.py` and keep `docs/expert-roster.md`,
-  the `expert-routing` table and the team table above in sync (the `team-architect` agent does this).
+  `docs/agent-brains.md`, the `knowledge/` folders, the `expert-routing` table and the team table above in sync (the `team-architect` agent does this).
