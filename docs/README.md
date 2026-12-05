@@ -22,6 +22,7 @@ Treat them as starting assumptions to verify with real quotes, not as final numb
 | 7 | [07-staffing.md](07-staffing.md) | Roles, wages, Florida wage law, scheduling, hiring | Operations / HR |
 | 8 | [08-marketing.md](08-marketing.md) | Brand positioning, launch plan, channels, loyalty | Marketing |
 | 9 | [09-risks.md](09-risks.md) | Ranked risk register with mitigations | Risk / all experts |
+| — | [expert-roster.md](expert-roster.md) | 22 expert agent roles and 48 skills, with which agents use each skill | Engagement lead |
 | — | [sources.md](sources.md) | All sources cited, grouped by topic | Everyone |
 
 ## Key facts at a glance
