@@ -1,0 +1,32 @@
+{
+  "name": "experts21-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web app for talking to the Miami coffee shop expert team",
+  "scripts": {
+    "generate": "node scripts/build-team.mjs",
+    "dev": "npm run generate && vite",
+    "build": "npm run generate && vite build",
+    "typecheck": "npm run generate && tsc -p tsconfig.json --noEmit && tsc -p netlify/tsconfig.json --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^6.1.2",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "yaml": "^2.9.1"
+  }
+}

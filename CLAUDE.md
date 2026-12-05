@@ -12,6 +12,7 @@ independent specialty coffee shop in Miami, Florida. Everything lives inside thi
 | `knowledge/` | One folder per agent (`knowledge/<agent-name>/`) plus `knowledge/shared/`: client documents each agent reads **before answering** |
 | `docs/agent-brains.md` | Each agent's model (brain), first name, voice and working style, with reasons |
 | `deliverables/` | Where agents save models, plans, combined answers and the assumption log |
+| `web/` + `netlify.toml` | React web app (Netlify) to chat with any agent or the whole team; reads agents, skills, `knowledge/` and `docs/` at build time. See `web/README.md` |
 
 ## How to use the team
 Example prompts: `docs/how-to-talk-to-your-experts.md`.
@@ -78,6 +79,7 @@ Agents have first names, so "Ask Camila…" means `head-of-coffee`. Brains: opus
   Never invent figures. The research is dated December 2026: flag anything likely stale.
 - Location, concept and budget are **not decided** until the user says so.
 - Legal, tax, insurance and financial content is general guidance, not professional advice.
+- The web app (`web/`) is rebuilt from the repo on every deploy; `web/scripts/build-team.mjs` parses each agent's `**Name:**`, `**Voice:**` and `**Working style:**` lines, so keep that format.
 - After changing anything in `.claude/agents/` or `.claude/skills/`, run
   `python3 .claude/skills/team-validation/scripts/validate_team.py` and keep `docs/expert-roster.md`,
   `docs/agent-brains.md`, the `knowledge/` folders, the `expert-routing` table and the team table above in sync (the `team-architect` agent does this).

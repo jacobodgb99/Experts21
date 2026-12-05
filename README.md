@@ -9,3 +9,4 @@ A team of AI expert agents (Claude Code subagents and skills) that advises a con
 - [docs/agent-brains.md](docs/agent-brains.md): each agent's model, name and personality.
 - `knowledge/`: per-agent folders for your documents; agents read them before answering.
 - `.claude/agents/` and `.claude/skills/`: the agents and skills themselves.
+- [web/](web/README.md): a React web app for chatting with any expert or the whole team, deployed on Netlify (the API key stays in a Netlify Function). Deploy steps are in `web/README.md`; `netlify.toml` at the root configures the build.

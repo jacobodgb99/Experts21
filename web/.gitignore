@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.netlify/
+# Generated at build time from the repo (holds client documents for the functions)
+src/generated/
+netlify/lib/generated/
