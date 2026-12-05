@@ -7,6 +7,7 @@ from the research in this folder; each role lists the docs it relies on most.
 - **Part 1:** the experts (agent roles), each with a one-line job description.
 - **Part 2:** the skills, each with the agents that use it. Many skills are shared.
 - **Part 3:** each agent's skill set, for building the agents.
+- **Part 4:** how each role and skill maps to files in `.claude/agents/` and `.claude/skills/`.
 
 ---
 
@@ -185,3 +186,98 @@ These are the best candidates to build first as reusable skill modules:
 3. **S04 Bilingual communication**: 6 agents.
 4. **S06 Executive reporting & decision memos** and **S11 Seasonality & tourism analysis**: 5 agents each.
 5. **S08 Customer segmentation**, **S17 Food safety & DBPR compliance**, **S21 Hurricane & business-continuity planning**, **S28 Data & KPI analytics**, **S32 Latin & Cuban coffee tradition**, **S39 Financial modeling**: 4 agents each.
+
+---
+
+## Part 4: Implementation (Claude Code)
+
+The roster is built as Claude Code project subagents and skills. See `CLAUDE.md` for how to use the team.
+
+### Agents (`.claude/agents/<name>.md`)
+
+| ID | Agent file | Preloaded skills |
+|----|------------|------------------|
+| A01 | `engagement-lead` | 6 |
+| A02 | `market-research-analyst` | 7 |
+| A03 | `competitive-intelligence-analyst` | 4 |
+| A04 | `brand-concept-strategist` | 8 |
+| A05 | `real-estate-site-advisor` | 10 |
+| A06 | `business-lease-attorney` | 8 |
+| A07 | `permitting-compliance-specialist` | 8 |
+| A08 | `insurance-risk-manager` | 10 |
+| A09 | `cafe-architect-buildout-pm` | 9 |
+| A10 | `equipment-bar-workflow-engineer` | 7 |
+| A11 | `technology-pos-specialist` | 6 |
+| A12 | `head-of-coffee` | 10 |
+| A13 | `menu-beverage-developer` | 10 |
+| A14 | `cafe-operations-manager` | 14 |
+| A15 | `procurement-supply-chain-manager` | 7 |
+| A16 | `hr-workforce-advisor` | 10 |
+| A17 | `financial-analyst` | 16 |
+| A18 | `funding-capital-advisor` | 7 |
+| A19 | `accountant-tax-advisor` | 5 |
+| A20 | `digital-marketing-strategist` | 13 |
+| A21 | `pr-community-partnerships-manager` | 10 |
+| A22 | `wholesale-b2b-developer` | 7 |
+| X-A1 | `expert-orchestrator` | 5: research-brief, assumption-tracking, expert-routing, multi-agent-synthesis, decision-memos. The only agent with the `Agent` tool |
+| X-A2 | `team-architect` | 5: research-brief, agent-authoring, skill-authoring, team-validation, expert-routing. Meta agent |
+
+### Skills (`.claude/skills/<name>/SKILL.md`)
+
+| ID | Skill directory |
+|----|-----------------|
+| S01 | `research-brief` |
+| S02 | `local-web-research` |
+| S03 | `assumption-tracking` |
+| S04 | `bilingual-communication` |
+| S05 | `multi-agent-synthesis` |
+| S06 | `decision-memos` |
+| S07 | `market-sizing` |
+| S08 | `customer-segmentation` |
+| S09 | `location-analytics` |
+| S10 | `competitor-benchmarking` |
+| S11 | `seasonality-tourism` |
+| S12 | `brand-positioning` |
+| S13 | `site-scoring` |
+| S14 | `lease-negotiation` |
+| S15 | `florida-business-law` |
+| S16 | `miami-permitting` |
+| S17 | `food-safety-dbpr` |
+| S18 | `alcohol-licensing` |
+| S19 | `risk-register` |
+| S20 | `insurance-placement` |
+| S21 | `hurricane-continuity` |
+| S22 | `cafe-layout` |
+| S23 | `construction-budgeting` |
+| S24 | `florida-building-code` |
+| S25 | `coffee-equipment` |
+| S26 | `bar-workflow` |
+| S27 | `pos-loyalty-systems` |
+| S28 | `kpi-analytics` |
+| S29 | `specialty-coffee-sourcing` |
+| S30 | `commodity-contracts` |
+| S31 | `menu-engineering` |
+| S32 | `latin-coffee-tradition` |
+| S33 | `sop-writing` |
+| S34 | `inventory-procurement` |
+| S35 | `florida-employment-law` |
+| S36 | `hiring-training` |
+| S37 | `labor-scheduling` |
+| S38 | `startup-budgeting` |
+| S39 | `financial-modeling` |
+| S40 | `small-business-financing` |
+| S41 | `bookkeeping-tax` |
+| S42 | `compliance-calendar` |
+| S43 | `social-media-content` |
+| S44 | `local-seo-reviews` |
+| S45 | `crm-loyalty-campaigns` |
+| S46 | `pr-media-relations` |
+| S47 | `events-popups` |
+| S48 | `b2b-partnerships` |
+| X01 | `expert-routing` |
+| X02 | `consult` |
+| X03 | `agent-authoring` |
+| X04 | `skill-authoring` |
+| X05 | `team-validation` |
+
+Team skills added beyond the roster: X01 `expert-routing` (orchestrator's routing table), X02 `consult` (the `/consult` entry point, forks into `expert-orchestrator`), X03 `agent-authoring`, X04 `skill-authoring`, X05 `team-validation` (meta agent's toolkit, with `scripts/validate_team.py`).
