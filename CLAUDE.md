@@ -12,6 +12,8 @@ independent specialty coffee shop in Miami, Florida. Everything lives inside thi
 | `deliverables/` | Where agents save models, plans, combined answers and the assumption log |
 
 ## How to use the team
+Example prompts: `docs/how-to-talk-to-your-experts.md`.
+
 1. **Ask the whole team:** `/consult <question>`. The `expert-orchestrator` picks the
    right experts, briefs them, runs them in parallel, has them resolve handoffs and
    conflicts, and returns one combined answer.

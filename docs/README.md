@@ -23,6 +23,7 @@ Treat them as starting assumptions to verify with real quotes, not as final numb
 | 8 | [08-marketing.md](08-marketing.md) | Brand positioning, launch plan, channels, loyalty | Marketing |
 | 9 | [09-risks.md](09-risks.md) | Ranked risk register with mitigations | Risk / all experts |
 | — | [expert-roster.md](expert-roster.md) | 22 expert agent roles and 48 skills, which agents use each skill, and how they map to `.claude/` files | Engagement lead |
+| — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts; how to ask one expert or the whole team | Everyone |
 | — | [sources.md](sources.md) | All sources cited, grouped by topic | Everyone |
 
 ## Key facts at a glance
