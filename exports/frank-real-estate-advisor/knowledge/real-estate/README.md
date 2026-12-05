@@ -1,6 +1,6 @@
-# Knowledge: Victor (real estate advisor)
+# Knowledge: Frank (real estate advisor)
 
-Victor reads this folder (and `knowledge/shared/`) before every answer. Put documents here that
+Frank reads this folder (and `knowledge/shared/`) before every answer. Put documents here that
 this expert should rely on, especially anything newer or more specific than the research in `research/`.
 
 ## What belongs here
